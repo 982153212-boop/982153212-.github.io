@@ -1,0 +1,52 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    overflow: hidden; /* 防止滚动条 */
+    font-family: sans-serif;
+}
+
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+canvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(-1); /* 镜像翻转，像照镜子一样 */
+    object-fit: cover;
+}
+
+.ui-layer {
+    position: absolute;
+    bottom: 30px;
+    z-index: 10;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+    backdrop-filter: blur(5px);
+}
+
+h1 { margin: 0 0 10px 0; font-size: 20px; }
+p { margin: 0 0 15px 0; font-size: 14px; color: #ccc; }
+
+.upload-btn {
+    background: linear-gradient(45deg, #ff0055, #ff5500);
+    padding: 10px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.upload-btn:hover { transform: scale(1.05); }
+input { display: none; }

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>3D人脸皮肤覆盖 - 像毒液一样贴合</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- 1. 引入 Three.js (3D引擎) -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.137.0/build/three.min.js"></script>
+    
+    <!-- 2. 引入 MediaPipe Face Mesh (人脸网格模型) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    
+    <!-- 3. 核心逻辑 -->
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 视频源 (隐藏，我们只看 Canvas) -->
+        <video class="input_video" style="display:none"></video>
+        
+        <!-- 输出画布 -->
+        <canvas class="output_canvas"></canvas>
+        
+        <div class="ui-layer">
+            <h1>3D 人脸皮肤覆盖</h1>
+            <p>图片将根据你的五官起伏进行 3D 扭曲</p>
+            <label class="upload-btn">
+                更换皮肤图片
+                <input type="file" id="upload" accept="image/*">
+            </label>
+            <p id="status">正在初始化 3D 引擎...</p>
+        </div>
+    </div>
+</body>
+</html>
